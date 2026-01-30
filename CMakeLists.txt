@@ -11,7 +11,7 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
 set(LOCAL_OPENSSL OFF CACHE BOOL "Use local OpenSLL source code, can be [ON|OFF]" FORCE)
-if(EXISTS "${CMAKE_SOURCE_DIR}/external/openssl-cmake/CMakeLists.txt")
+if(EXISTS "${CMAKE_SOURCE_DIR}/external/openssl/CMakeLists.txt")
     message(STATUS "Find openssl-cmake")
     set(LOCAL_OPENSSL ON CACHE BOOL "Use local OpenSLL source code, can be [ON|OFF]" FORCE)
 
@@ -19,8 +19,8 @@ if(EXISTS "${CMAKE_SOURCE_DIR}/external/openssl-cmake/CMakeLists.txt")
     set(OPENSSL_BUILD_VERSION "3.1.6" CACHE STRING "OpenSSL version to build" FORCE)
     # set(OPENSSL_USE_STATIC_LIBS ON CACHE STRING "OpenSSL static libs are preferred over shared libs" FORCE)
 
-    add_subdirectory(external/openssl-cmake)
-    set(OPENSSL_ROOT_DIR "${CMAKE_CURRENT_BINARY_DIR}/external/openssl-cmake/openssl-build/usr/local" CACHE STRING "" FORCE)
+    add_subdirectory(external/openssl)
+    set(OPENSSL_ROOT_DIR "${CMAKE_CURRENT_BINARY_DIR}/external/openssl/openssl-build/usr/local" CACHE STRING "" FORCE)
 endif()
 
 find_package(OpenSSL REQUIRED)
